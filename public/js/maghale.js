@@ -78,50 +78,65 @@ document.title =
 // تصویر اصلی مقاله
 // =====================================================
 
-const heroImage =
-    document.querySelector(".hero-image img");
+// =====================================================
+// ویدیوی اصلی مقاله
+// =====================================================
 
-if (heroImage) {
+const heroContainer =
+    document.querySelector(".hero-image");
 
-    console.log("ARTICLE IMAGE:", article.image);
+if (heroContainer) {
+
+    console.log("ARTICLE VIDEO:", article.video);
 
     if (
-        article.image &&
-        article.image !== "undefined" &&
-        article.image !== "null" &&
-        article.image.trim() !== ""
+        article.video &&
+        article.video !== "undefined" &&
+        article.video !== "null" &&
+        article.video.trim() !== ""
     ) {
 
-        const imagePath =
-            `/images/${encodeURIComponent(article.image)}`;
+        const videoPath =
+    `/videos/${encodeURIComponent(article.video)}`;
 
-        console.log("IMAGE PATH:", imagePath);
+        console.log("VIDEO PATH:", videoPath);
 
-        heroImage.src = imagePath;
+        heroContainer.innerHTML = `
 
-        heroImage.alt =
-            article.title || "تصویر مقاله";
+            <video
+                class="hero-main-video"
+                controls
+                playsinline
+                preload="metadata"
+                style="
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: inherit;
+                    display: block;
+                    background: #000;
+                "
+            >
 
-        heroImage.style.display = "block";
+                <source
+                    src="${videoPath}"
+                    type="video/mp4"
+                >
 
-        // اگر عکس پیدا نشد
-        heroImage.onerror = function () {
+                مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
 
-            console.error(
-                "تصویر پیدا نشد:",
-                imagePath
-            );
+            </video>
 
-            this.style.display = "none";
-        };
+        `;
 
     } else {
 
         console.warn(
-            "برای این مقاله image وجود ندارد"
+            "برای این مقاله video وجود ندارد"
         );
 
-        heroImage.style.display = "none";
+        heroContainer.innerHTML = "";
+
     }
 }
 
@@ -461,59 +476,6 @@ renderSidebar(
     // ویدیو
     // =====================================================
 
-    function renderVideo(video) {
-
-        if (!video) {
-            return;
-        }
-
-        const articleSection =
-            document.querySelector(".article-section");
-
-        if (!articleSection) {
-            return;
-        }
-
-        const videoBox =
-            document.createElement("section");
-
-        videoBox.className =
-            "article-section-block article-video";
-
-        videoBox.id = "section-video";
-
-        videoBox.innerHTML = `
-
-            <div class="section-header">
-
-                <div class="section-icon">
-                    <i class="fas fa-video"></i>
-                </div>
-
-                <h2 class="section-title">
-                    ویدیو
-                </h2>
-
-            </div>
-
-            <video
-                controls
-                style="
-                    width:100%;
-                    border-radius:12px;
-                "
-            >
-                <source
-                    src="/uploads/${encodeURIComponent(video)}"
-                >
-
-                مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
-
-            </video>
-        `;
-
-        articleSection.appendChild(videoBox);
-    }
 
 
     // =====================================================

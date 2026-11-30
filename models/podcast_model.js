@@ -1,5 +1,5 @@
 const { ObjectId } = require("mongodb")
-const connectPodcastMongo = require("../configs/podcast_config")
+const connectPodcastMongo = require("../configs/mongo_config")
 
 class PodcastModel {
     getAll = async()=>{

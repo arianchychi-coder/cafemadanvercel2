@@ -1667,6 +1667,168 @@ function clearSelectedImage() {
         );
     }
 
+
+
+    
+
+function renderConsultationButtons() {
+    elements.suggestions.innerHTML = '';
+
+    const yesBtn = document.createElement('button');
+    yesBtn.className = 'bot-suggestion-btn';
+    yesBtn.textContent = 'آره';
+
+    const noBtn = document.createElement('button');
+    noBtn.className = 'bot-suggestion-btn';
+    noBtn.textContent = 'نه';
+
+    yesBtn.addEventListener('click', function () {
+        renderSuggestions([]);
+
+        // جلوگیری از کلیک چندباره
+        yesBtn.disabled = true;
+        noBtn.disabled = true;
+
+        // نمایش وضعیت انتظار
+        showTyping();
+
+        // نمایش اطلاعات مشاور پس از مکث
+        setTimeout(function () {
+            hideTyping();
+
+            const consultantName = 'مریم جلیلی';
+            const consultantPhone = '09123475595';
+
+            addBotMessage(
+                'عالیه! 😊 درخواست مشاوره شما در حال پیگیری است.\n\n' +
+                '👤 نام مشاور: ' + consultantName + '\n' +
+                '📞 شماره تماس: ' + consultantPhone,
+                [],
+                null
+            );
+
+            // پیدا کردن آخرین پیام مشاور
+            const messages = elements.messages.querySelectorAll(
+                '.bot-message--bot'
+            );
+
+            const lastMessage = messages[messages.length - 1];
+
+            if (!lastMessage) return;
+
+            const bubble = lastMessage.querySelector(
+                '.bot-message__bubble'
+            );
+
+            if (!bubble) return;
+
+            // دکمه کپی شماره
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.textContent = '📋 کپی شماره';
+            copyBtn.title = 'کپی شماره تلفن';
+
+            copyBtn.style.cssText =
+                'display:block;margin-top:10px;' +
+                'padding:7px 14px;border:1px solid #ccc;' +
+                'border-radius:8px;background:transparent;' +
+                'cursor:pointer;font-family:inherit;';
+
+            // متن راهنمای زیر دکمه
+            const helpText = document.createElement('div');
+            helpText.textContent =
+                'امید وارم این توضیحات موثر بوده باشه 🙏💛  ';
+
+            helpText.style.cssText =
+                'margin-top:6px;font-size:17px;' +
+                'color:#000;line-height:1.8;';
+
+            // نمایش نتیجه کپی بدون alert
+            const copyStatus = document.createElement('div');
+
+            copyStatus.style.cssText =
+                'margin-top:5px;font-size:12px;' +
+                'line-height:1.8;';
+
+            copyBtn.addEventListener('click', async function () {
+                copyBtn.disabled = true;
+
+                try {
+                    await copyPhoneNumber(consultantPhone);
+
+                    copyStatus.textContent =
+                        '✅ شماره تلفن با موفقیت کپی شد.';
+                    copyStatus.style.color = '#218838';
+                } catch (error) {
+                    copyStatus.textContent =
+                        '❌ کپی انجام نشد؛ شماره را دستی کپی کنید.';
+                    copyStatus.style.color = '#c0392b';
+                } finally {
+                    copyBtn.disabled = false;
+                }
+            });
+
+            // افزودن اجزا به پیام
+            bubble.appendChild(copyBtn);
+            bubble.appendChild(helpText);
+            bubble.appendChild(copyStatus);
+
+        }, 2500);
+    });
+
+    noBtn.addEventListener('click', function () {
+        renderSuggestions([]);
+
+        addBotMessage(
+            'باشه، هر زمان به مشاوره نیاز داشتید، من در خدمتم. 🌱',
+            [],
+            null
+        );
+    });
+
+    elements.suggestions.appendChild(yesBtn);
+    elements.suggestions.appendChild(noBtn);
+}
+
+
+
+
+
+
+async function copyPhoneNumber(phone) {
+    if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(phone);
+        return;
+    }
+
+    fallbackCopyPhone(phone);
+}
+
+function fallbackCopyPhone(phone) {
+    const input = document.createElement('textarea');
+    input.value = phone;
+    input.style.position = 'fixed';
+    input.style.left = '-9999px';
+
+    document.body.appendChild(input);
+    input.focus();
+    input.select();
+
+    const success = document.execCommand('copy');
+    input.remove();
+
+    if (!success) {
+        throw new Error('Copy failed');
+    }
+}
+
+
+
+
+
+
+
+
     /* ============================================
        TYPING INDICATOR
        ============================================ */
@@ -2014,22 +2176,26 @@ function clearSelectedImage() {
        SEND MESSAGE LOGIC
        ============================================ */
 
+
 async function handleUserInput(text, imageFile) {
 
+    // اگر نه متن داریم و نه عکس، کاری انجام نده
     if ((!text || text.trim() === '') && !imageFile) {
         return;
     }
 
     const userText = text ? text.trim() : '';
 
+    // پاک کردن پیشنهادهای قبلی
     renderSuggestions([]);
 
     // نمایش پیام کاربر
     addUserMessage(userText, imageFile);
 
+    // پاک کردن کادر ورودی
     elements.input.value = '';
 
-    // اگر عکس داریم
+    // اگر عکس ارسال شده است
     if (imageFile) {
 
         clearSelectedImage();
@@ -2038,7 +2204,8 @@ async function handleUserInput(text, imageFile) {
 
         try {
 
-            const imageDescription = await analyzeUploadedImage(imageFile);
+            const imageDescription =
+                await analyzeUploadedImage(imageFile);
 
             hideTyping();
 
@@ -2061,31 +2228,64 @@ async function handleUserInput(text, imageFile) {
             console.error('Image analysis error:', error);
         }
 
+        // پیام تصویری در شمارش پیام‌های متنی لحاظ نمی‌شود
         return;
     }
 
     // حالت معمولی پیام متنی
     showTyping();
 
+    // ایجاد تأخیر طبیعی برای پاسخ بات
     const delay =
         BOT_CONFIG.typingMinDelay +
         Math.random() *
-        (BOT_CONFIG.typingMaxDelay - BOT_CONFIG.typingMinDelay);
+        (
+            BOT_CONFIG.typingMaxDelay -
+            BOT_CONFIG.typingMinDelay
+        );
 
     setTimeout(function () {
 
         hideTyping();
 
+        // تولید پاسخ بات
         const response = generateResponse(userText);
 
+        // نمایش پاسخ اصلی بات
         addBotMessage(
             response.answer,
             response.suggestions,
             response.intentId
         );
 
+        // شمارش پیام‌های متنی کاربر
+        const userMessageCount = state.messages.filter(
+            message =>
+                message.type === 'user' &&
+                typeof message.text === 'string' &&
+                message.text.trim() !== ''
+        ).length;
+
+        // نمایش درخواست مشاوره بعد از هر دو پیام متنی
+        if (
+            userMessageCount >= 2 &&
+            userMessageCount % 2 === 0
+        ) {
+
+            // نمایش سؤال مشاوره
+            addBotMessage(
+                'آیا نیاز به مشاوره دقیق تر دادرید دارید؟',
+                [],
+                null
+            );
+
+            // نمایش دکمه‌های آره و نه
+            renderConsultationButtons();
+        }
+
     }, delay);
 }
+
 
 function sendMessage() {
 
@@ -2101,25 +2301,24 @@ function sendMessage() {
 }
 
 
-function analyzeUploadedImage(file) {
-    return new Promise(function (resolve) {
+async function analyzeUploadedImage(file) {
+    const formData = new FormData();
 
-        // فعلاً برای تست قابلیت عکس
-        // بعداً این قسمت را به API هوش مصنوعی وصل می‌کنیم.
+    formData.append('image', file);
 
-        setTimeout(function () {
-
-            resolve(
-                'این تصویر یک نمونه سنگ یا ماده معدنی بسیار تیره‌رنگ را نشان می‌دهد. ' +
-                'سطح آن زبر و شکسته است و در قسمت‌هایی بازتاب‌های براق و فلزی دیده می‌شود. ' +
-                'از روی تصویر به‌تنهایی نمی‌توان با اطمینان نوع ماده را مشخص کرد، ' +
-                'اما ظاهر آن می‌تواند با یک نمونه زغال‌سنگ یا برخی سنگ‌های معدنی تیره سازگار باشد. ' +
-                'برای شناسایی دقیق‌تر، اطلاعاتی مانند محل نمونه، سختی، وزن مخصوص و آزمایش‌های کانی‌شناسی لازم است.'
-            );
-
-        }, 1200);
+    const response = await fetch('/bot', {
+        method: 'POST',
+        body: formData
     });
-}
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || 'خطا در تحلیل تصویر');
+    }
+
+    return data.message;
+}   
 
     /* ============================================
        OPEN BOT
@@ -2341,6 +2540,22 @@ function analyzeUploadedImage(file) {
         handleEscape
     );
 }
+
+
+const botWindow = document.getElementById("botWindow");
+const botFullscreen = document.getElementById("botFullscreen");
+
+botFullscreen.addEventListener("click", () => {
+    botWindow.classList.toggle("bot-window--fullscreen");
+
+    const isFullscreen =
+        botWindow.classList.contains("bot-window--fullscreen");
+
+    botFullscreen.setAttribute(
+        "aria-label",
+        isFullscreen ? "خروج از تمام صفحه" : "تمام صفحه"
+    );
+});
 
     /* ============================================
        OPTIONAL PUBLIC API

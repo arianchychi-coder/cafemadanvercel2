@@ -14,6 +14,7 @@
     const podcastRouter = require("./routes/podcast_route")
     const khabarnameRouter = require("./routes/khabarname_route")
     const adminpageRoutr = require("./routes/adminpage_route")
+    const botRouter = require("./routes/bot_route")
 
     const app = express()
 
@@ -35,7 +36,10 @@
     app.use("/api/podcast",podcastRouter)
     app.use("/",khabarnameRouter)
     app.use("/admin",adminpageRoutr)
-    const PORT = process.env.APP_PORT
-    app.listen(PORT , ()=>{
-        console.log(`Listen to ${PORT}`)
-    })
+    app.use("/bot",botRouter)
+   // const PORT = process.env.APP_PORT || 3000
+   // app.listen(PORT , ()=>{
+       // console.log(`Listen to ${PORT}`)
+   // })
+
+   module.exports = app

@@ -1,5 +1,5 @@
 const { ObjectId } = require("mongodb")
-const connectKhabarname = require("../configs/Khabarname_config")
+const connectKhabarname = require("../configs/mongo_config")
 
 
 class KhabarnameModel {

@@ -1,4 +1,4 @@
-const connectMongo3 = require("../configs/articelsmongo_config")
+const connectMongo3 = require("../configs/mongo_config")
 const { ObjectId } = require("mongodb");
 
 class ArticelsModel {

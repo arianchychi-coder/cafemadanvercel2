@@ -952,88 +952,340 @@ modal.addEventListener("click", function(e){
 <script>
 
 async function loadArticles() {
+
     try {
+
         const res = await fetch("/api/articels");
+
+        if (!res.ok) {
+            throw new Error("خطا در دریافت مقالات");
+        }
+
         const articles = await res.json();
-        console.log(articles);
+
+        console.log("Articles:", articles);
 
         const grid = document.getElementById("articlesGrid");
 
+        if (!grid) {
+            console.error("articlesGrid پیدا نشد");
+            return;
+        }
+
         grid.innerHTML = "";
 
-       articles.forEach(article => {
+        articles.forEach((article, index) => {
 
-       console.log(article.image);
+            const isVideo = !!article.video;
 
-   grid.innerHTML += `
-<article     class="article-card fade-in"
-    data-type="${article.video ? 'video' : 'article'}"
-    data-name="${article.title}">
-    <div class="card-image-wrapper">
+            /*
+            =========================================
+            ساخت کارت مقاله
+            =========================================
+            */
 
-    ${article.video ? `
-        <video class="card-video" controls>
-            <source src="/videos/${article.video}">
-        </video>
-    ` : `
-        <img src="/images/${article.image}" class="card-image">
-    `}
+            const card = document.createElement("article");
 
-</div>
+            card.className = "article-card";
 
-    <div class="card-content">
-        <time class="card-date">${article.date}</time>
-        <h3 class="card-title">${article.title}</h3>
-        <p class="card-description">${article.information}</p>
-<div class="article-views">
-    <i class="bi bi-eye"></i>
-    <span>${article.views || 0}</span>
-    <small>بازدید</small>
-</div>
+            card.dataset.type = isVideo ? "video" : "article";
 
-    <button
-    onclick="openArticle('${article.id}', '${article.adress}')"
-    class="article-detail-btn">
-    مشاهده جزئیات
-</button>
-    </div>
-</article>
-`;
-});
+            card.dataset.name = article.title || "";
+
+            card.dataset.id = article.id || "";
 
 
-requestAnimationFrame(() => {
-    document.querySelectorAll(".article-card").forEach((card, index) => {
-        setTimeout(() => {
-            card.classList.add("fade-in");
-        }, index * 120);
-    });
-});
+            /*
+            =========================================
+            محتوای کارت
+            =========================================
+            */
 
-console.log(grid.innerHTML);
+            card.innerHTML = `
 
-    } catch (err) {
-        console.log(err);
+                <div class="card-image-wrapper ${isVideo ? "video-cover" : ""}">
+
+                    <img
+                        src="/images/${escapeHtml(article.image || "")}"
+                        class="card-image"
+                        alt="${escapeHtml(article.title || "تصویر مقاله")}"
+                        loading="lazy"
+                    >
+
+                    ${
+                        isVideo
+                        ?
+                        `
+                        <div class="video-play-overlay">
+
+                            <div class="video-play-button">
+
+                                <i class="fas fa-play"></i>
+
+                            </div>
+
+                        </div>
+                        `
+                        :
+                        ""
+                    }
+
+                </div>
+
+
+                <div class="card-content">
+
+                    <time class="card-date">
+
+                        ${escapeHtml(article.date || "")}
+
+                    </time>
+
+
+                    <h3 class="card-title">
+
+                        ${escapeHtml(article.title || "")}
+
+                    </h3>
+
+
+                    <p class="card-description">
+
+                        ${escapeHtml(article.information || "")}
+
+                    </p>
+
+
+                    <div class="article-views">
+
+                        <i class="bi bi-eye"></i>
+
+                        <span>
+                            ${article.views || 0}
+                        </span>
+
+                        <small>
+                            بازدید
+                        </small>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="article-detail-btn"
+                    >
+
+                        مشاهده جزئیات
+
+                    </button>
+
+                </div>
+
+            `;
+
+
+            /*
+            =========================================
+            اضافه کردن کارت به Grid
+            =========================================
+            */
+
+            grid.appendChild(card);
+
+
+            /*
+            =========================================
+            اگر کارت ویدئو است
+            =========================================
+            */
+
+            if (isVideo) {
+
+                const videoCover =
+                    card.querySelector(".video-cover");
+
+
+                if (videoCover) {
+
+                    videoCover.addEventListener("click", function () {
+
+                        /*
+                        openVideoModal باید در اسکریپت مودال
+                        تعریف شده باشد.
+                        */
+
+                        if (typeof openVideoModal === "function") {
+
+                            openVideoModal(article);
+
+                        }
+                        else {
+
+                            console.error(
+                                "تابع openVideoModal پیدا نشد."
+                            );
+
+                        }
+
+                    });
+
+                }
+
+            }
+
+
+            /*
+            =========================================
+            دکمه مشاهده جزئیات
+            =========================================
+            */
+
+            const detailButton =
+                card.querySelector(".article-detail-btn");
+
+
+            if (detailButton) {
+
+                detailButton.addEventListener(
+                    "click",
+                    function (event) {
+
+                        /*
+                        جلوگیری از اجرای کلیک کارت
+                        */
+
+                        event.stopPropagation();
+
+
+                        openArticle(
+                            article.id,
+                            article.adress
+                        );
+
+                    }
+                );
+
+            }
+
+
+            /*
+            =========================================
+            انیمیشن کارت
+            =========================================
+            */
+
+            setTimeout(() => {
+
+                card.classList.add("fade-in");
+
+            }, index * 120);
+
+        });
+
+
+        console.log(
+            "Cards created:",
+            grid.children.length
+        );
+
+
+        /*
+        =========================================
+        اطلاع به اسکریپت‌های دیگر
+        =========================================
+        */
+
+        document.dispatchEvent(
+            new Event("articlesLoaded")
+        );
+
+
     }
+    catch (err) {
+
+        console.error(
+            "Error loading articles:",
+            err
+        );
+
+    }
+
 }
 
+
+/*
+==================================================
+تابع جلوگیری از HTML Injection
+==================================================
+*/
+
+function escapeHtml(value) {
+
+    return String(value)
+
+        .replace(/&/g, "&amp;")
+
+        .replace(/</g, "&lt;")
+
+        .replace(/>/g, "&gt;")
+
+        .replace(/"/g, "&quot;")
+
+        .replace(/'/g, "&#039;");
+
+}
+
+
+/*
+==================================================
+باز کردن مقاله
+==================================================
+*/
 
 async function openArticle(id, adress) {
+
     try {
-        await fetch(`/api/articels/view/${id}`, {
-            method: "POST"
-        });
-    } catch (err) {
-        console.error(err);
+
+        /*
+        افزایش بازدید
+        */
+
+        await fetch(
+            `/api/articels/view/${id}`,
+            {
+                method: "POST"
+            }
+        );
+
+    }
+    catch (err) {
+
+        console.error(
+            "خطا در ثبت بازدید:",
+            err
+        );
+
     }
 
-window.location.href = `/cafemadan/k4559677-9988-48ef-a606-606060606060/magale?id=${encodeURIComponent(id)}`;
+
+    /*
+    رفتن به صفحه مقاله
+    */
+
+    window.location.href =
+        `/cafemadan/k4559677-9988-48ef-a606-606060606060/magale?id=${encodeURIComponent(id)}`;
 
 }
 
-loadArticles();
 
-document.dispatchEvent(new Event("articlesLoaded"));
+/*
+==================================================
+شروع
+==================================================
+*/
+
+loadArticles();
 
 </script>
 

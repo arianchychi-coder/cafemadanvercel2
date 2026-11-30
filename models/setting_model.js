@@ -1,5 +1,5 @@
 const { ObjectId } = require("mongodb");
-const connectSetingMongo = require("../configs/setting_config");
+const connectSetingMongo = require("../configs/mongo_config");
 
 class SettingModel {
 

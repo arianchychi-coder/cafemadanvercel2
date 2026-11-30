@@ -1,5 +1,5 @@
 const { ObjectId } = require("mongodb")
-const loginandregisterconnect = require("../configs/login-register_config")
+const loginandregisterconnect = require("../configs/mongo_config")
 
 class LoginAndRegisterModels {
     getAll = async()=>{
