@@ -1,5 +1,6 @@
 const path = require("node:path")
 
+
 const frogs = [
     { id: "2f3c4d5e-6f77-4b8d-a222-222222222222", name: "dashboard", file: "admin.html" },
     { id: "3a4b5c6d-7e88-4c9f-b333-333333333333", name: "articles", file: "articles (1).html" },
