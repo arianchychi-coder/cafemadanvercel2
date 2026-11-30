@@ -1,5 +1,4 @@
 const path = require("node:path")
-const {v4 : uuid} = require("uuid")
 
 const frogs = [
     { id: "2f3c4d5e-6f77-4b8d-a222-222222222222", name: "dashboard", file: "admin.html" },
