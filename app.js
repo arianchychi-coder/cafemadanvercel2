@@ -37,9 +37,7 @@
     app.use("/",khabarnameRouter)
     app.use("/admin",adminpageRoutr)
     app.use("/bot",botRouter)
-   // const PORT = process.env.APP_PORT || 3000
-   // app.listen(PORT , ()=>{
-       // console.log(`Listen to ${PORT}`)
-   // })
-
-   module.exports = app
+    const PORT = process.env.APP_PORT || 3000
+    app.listen(PORT , ()=>{
+        console.log(`Listen to ${PORT}`)
+   })
