@@ -4424,7 +4424,7 @@
 
         .eco-card{
             width:100% !important;
-            height:270px !important;   /* از 180 به 140 */
+            height:260px !important;   /* از 180 به 140 */
             min-height:auto !important;
             padding:18px !important;
             border-radius:10px !important;
@@ -6036,3 +6036,157 @@ body:has(> .cm-previewbar){margin:0;background:#08090a}
 
 
 
+.ecosystem-section {
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+.eco-wrapper {
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
+    align-items: start;
+}
+
+.eco-header {
+    min-width: 0;
+}
+
+.eco-title {
+    font-size: clamp(1.5rem, 2.5vw, 2.75rem);
+    line-height: 1.5;
+}
+
+.eco-desc,
+.eco-desc2 {
+    font-size: clamp(0.85rem, 1.1vw, 1rem);
+    line-height: 2;
+}
+
+.eco-cards-grid {
+    width: 100%;
+    min-width: 0;
+    height: auto !important;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(8px, 1vw, 16px);
+}
+
+.eco-card {
+    width: 100% !important;
+    min-width: 0;
+    height: auto !important;
+    min-height: 280px;
+    max-height: none !important;
+    padding: clamp(12px, 1.2vw, 22px);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.eco-card .card-body {
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.card-title {
+    font-size: clamp(0.9rem, 1.1vw, 1.3rem);
+}
+
+.card-desc,
+.card-desc2 {
+    font-size: clamp(0.75rem, 0.9vw, 0.95rem);
+    line-height: 1.8;
+}
+
+@media (max-width: 1200px) {
+    .eco-wrapper {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .eco-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .eco-desc,
+    .eco-desc2 {
+        text-align: center;
+    }
+
+    .eco-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .ecosystem-section {
+        padding: 45px 20px;
+    }
+
+    .eco-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .eco-card {
+        min-height: 260px;
+        padding: 18px;
+    }
+
+    .eco-btn {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .ecosystem-section {
+        padding: 40px 15px;
+    }
+
+    .eco-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .eco-card {
+        min-height: 250px;
+        padding: 22px;
+    }
+
+    .eco-header {
+        text-align: center;
+    }
+
+    .eco-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .ecosystem-section {
+        padding: 30px 10px;
+    }
+
+    .eco-card {
+        min-height: 230px;
+        padding: 18px 14px;
+    }
+
+    .eco-title {
+        font-size: 1.4rem;
+    }
+}
