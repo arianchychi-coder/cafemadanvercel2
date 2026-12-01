@@ -318,7 +318,7 @@ button{
 /* کارت‌ها */
 .eco2-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 1.5rem;
     margin-bottom: 3rem;
 }
@@ -340,20 +340,18 @@ button{
 }
 
 .eco2-icon-ring {
-    width: 70px;
-    height: 70px;
+    width: 80px;
+    height: 80px;
     margin: 0 auto 1.5rem;
-    border: 2px solid var(--realGold);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle, rgba(227, 160, 25, 0.1) 0%, transparent 70%);
 }
 
 .eco2-icon {
-    width: 35px;
-    height: 35px;
+    width: 45px;
+    height: 45px;
     stroke: var(--eco2-gold);
     fill: none;
     stroke-width: 1.5;
