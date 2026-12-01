@@ -1658,7 +1658,6 @@
         grid-template-columns: 320px 1fr;
         gap: 60px;
         align-items: start;
-        max-width: 1400px;
         margin: 0 auto;
         
     }
@@ -1747,7 +1746,10 @@
     /* ===== Cards Grid ===== */
     .eco-cards-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        justify-content: center;
+        align-items: center;
+        grid-template-columns: repeat(5, 1fr);
+        height: 100%;
         gap: 20px;
     }
 
@@ -1761,10 +1763,49 @@
         overflow: hidden;
         cursor: pointer;
         transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        height: 180px;
+        height: 350px;
         backdrop-filter: blur(10px);
-        width: 30rem;
+        width: 20rem;
     }
+
+    .eco-card .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: calc(100% - 50px);
+    gap: 12px;
+}
+
+.eco-card .card-icon {
+    position: static !important;
+    margin: 0 auto;
+}
+
+.eco-card .card-icon img {
+    display: block;
+    margin: 0 auto !important;
+}
+
+.eco-card .card-body > div:last-child {
+    position: static !important;
+    text-align: center;
+    width: 100%;
+}
+
+.eco-card .card-title,
+.eco-card .card-desc,
+.eco-card .card-desc2 {
+    text-align: center;
+    margin: 8px 0;
+}
+
+.eco-card .card-body a {
+    position: static !important;
+    display: inline-block;
+    margin-top: 10px;
+}
 
     .eco-card:hover {
         border-color: var(--border-hover);
@@ -1862,9 +1903,6 @@
 
 
     .card-desc2 {
-        display: flex;
-        justify-content: left;
-        margin-left: 2.8rem;
         font-size: 0.95rem;
         color: #f1f1f1;
         line-height: 1.9;
@@ -4386,7 +4424,7 @@
 
         .eco-card{
             width:100% !important;
-            height:140px !important;   /* از 180 به 140 */
+            height:270px !important;   /* از 180 به 140 */
             min-height:auto !important;
             padding:18px !important;
             border-radius:10px !important;
@@ -5994,3 +6032,7 @@ body:has(> .cm-previewbar){margin:0;background:#08090a}
 @media(max-width:700px) and (max-height:690px){.cm-feature-grid{grid-template-rows:minmax(0,1fr)}.cm-card:nth-child(n+3){display:none}.cm-card{padding:10px}.cm-card-price-label{margin-top:4px}.cm-card-chart{min-height:45px}.cm-foot-text{font-size:8px}.cm-market[data-view="overview"] .cm-footer>span:first-child{display:none}.cm-bottomline{padding:6px}}
 @media(max-width:700px) and (max-height:535px){.cm-head p{display:none}.cm-exchange-meta{display:none}.cm-overview{padding-top:5px}.cm-feature-grid{gap:6px}.cm-card-price-label{margin-top:3px}.cm-card-status{display:none}.cm-bottomline .cm-foot-text{display:none}.cm-bottomline{justify-content:flex-end}}
 @media(prefers-reduced-motion:reduce){.cm-market *{animation:none!important;transition:none!important}}
+
+
+
+
