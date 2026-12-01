@@ -6008,7 +6008,7 @@ input:-webkit-autofill:active {
 
 /* کافه معدن V3: سکشن یک‌اسکرولی، RTL، وزیر، با کلاس‌های ایزوله */
 @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css');
-.cm-market,.cm-previewbar{--cm-gold:#f3b300;--cm-gold-soft:#c9a84c;--cm-ink:#08090a;--cm-panel:#141516;--cm-panel-hi:#1a1a1b;--cm-line:#30302e;--cm-white:#f6f3eb;--cm-muted:#888782;--cm-up:#74d0ab;--cm-down:#ff9889;font-family:Vazir,Tahoma,sans-serif;box-sizing:border-box;color:var(--cm-white);color-scheme:dark}
+.cm-market,.cm-previewbar{font-family: 'Vazirmatn', sans-serif;--cm-gold:#f3b300;--cm-gold-soft:#c9a84c;--cm-ink:#08090a;--cm-panel:#141516;--cm-panel-hi:#1a1a1b;--cm-line:#30302e;--cm-white:#f6f3eb;--cm-muted:#888782;--cm-up:#74d0ab;--cm-down:#ff9889;box-sizing:border-box;color:var(--cm-white);color-scheme:dark}
 .cm-market *,.cm-market *::before,.cm-market *::after,.cm-previewbar *{box-sizing:border-box}
 body:has(> .cm-previewbar){margin:0;background:#08090a}
 .cm-previewbar{height:43px;background:#080809;border-bottom:1px solid #292721;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(14px,4vw,52px);font-size:11px;line-height:1;gap:10px}
